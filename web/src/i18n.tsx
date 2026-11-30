@@ -364,6 +364,7 @@ const DICT: Record<string, Partial<Record<Lang, string>>> = {
   "engineering.askAnAdministratorToGrantTheCodeQualityReadPermissionToYourUserGroup": { zh: "请联系管理员在用户组中授予「代码质量 · 查询」。", en: "Ask an administrator to grant the Code quality read permission to your user group." },
   "engineering.authorDate": { zh: "作者时间", en: "Author date" },
   "engineering.awaitingCollection": { zh: "待采集", en: "Awaiting collection" },
+  "engineering.codeCollectionCutoff": { zh: "代码采集截止 {v0}（上海时间，不含）", en: "Code collection cutoff {v0} (Shanghai time, exclusive)" },
   "engineering.lastSyncedShanghai": { zh: "最近同步 {v0}（上海时间）", en: "Last synced {v0} (Shanghai time)" },
   "engineering.awaitingFirstSync": { zh: "等待首次同步", en: "Awaiting first sync" },
   "engineering.binaryFileChange": { zh: "二进制文件变更", en: "Binary file change" },
