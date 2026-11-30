@@ -45,6 +45,13 @@ async function fixture(page: Page, options: { can?: boolean; emptyRoles?: boolea
   })
   return requests
 }
+test('team activity displays the code cutoff separately from sync completion', async ({ page }) => {
+  await fixture(page)
+  await page.goto('/devops?view=authors&source=source-a')
+  const footer = page.getByTestId('devops-sync-footer')
+  await expect(footer).toContainText('最近同步 2026/11/7 20:33:00')
+  await expect(footer).toContainText('代码采集截止 2026/11/7 20:31:00')
+})
 test('calm heatmap preserves Shanghai times, source links, multiple requirements and distinct totals', async ({ page }, info) => {
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message))
   await fixture(page)

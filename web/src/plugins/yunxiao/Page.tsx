@@ -128,6 +128,7 @@ export default function Devops() {
   </PageContainer>
   const showPeriodControls = view === 'overview' || view === 'records'
   const lastSynced = info?.last_success_at ? new Date(info.last_success_at) : null
+  const codeUntil = view === 'authors' && info?.code_until ? new Date(info.code_until) : null
   const sourceControls = <Space size={8} wrap>
       <Select aria-label={t("engineering.yunxiaoProject")} style={{ minWidth: 180 }} value={source || undefined} onChange={v => { setSource(v); setPage(1); setGroup(''); setReference(''); const next = new URLSearchParams(location.search); next.set('source',v); next.delete('bugPerson'); next.delete('bugGroup'); next.delete('reference'); next.delete('group'); next.delete('activityGroup'); next.delete('perspective'); next.delete('chart'); next.delete('compare'); navigate({ pathname:location.pathname,search:next.toString() }) }} options={sources.map(s => ({ value: s.id, label: s.name }))} placeholder={t("engineering.selectDataSource")} />
       <span style={{ visibility: showPeriodControls ? 'visible' : 'hidden' }} aria-hidden={!showPeriodControls}>
@@ -168,6 +169,7 @@ export default function Devops() {
       {lastSynced && !Number.isNaN(lastSynced.getTime())
         ? t('engineering.lastSyncedShanghai', undefined, { v0: syncTime.format(lastSynced) })
         : info ? t('engineering.awaitingFirstSync') : '—'}
+      {codeUntil && !Number.isNaN(codeUntil.getTime()) && <> · {t('engineering.codeCollectionCutoff', undefined, { v0: syncTime.format(codeUntil) })}</>}
     </footer>
   </PageContainer>
 }
